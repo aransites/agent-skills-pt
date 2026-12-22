@@ -1,0 +1,31 @@
+name: Changelog obrigatório
+
+# Em todo pull request que altera uma skill ou o instalador, exige uma entrada no CHANGELOG.md.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    name: changelog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Exigir CHANGELOG quando as skills mudam
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          CHANGED="$(git diff --name-only "origin/$BASE_REF"...HEAD)"
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -qE '^(web-qa-css-php/|analista-requisitos/|install\.sh$)'; then
+            if ! echo "$CHANGED" | grep -qx 'CHANGELOG.md'; then
+              echo "::error::Você alterou uma skill ou o instalador, mas não atualizou o CHANGELOG.md."
+              exit 1
+            fi
+          fi
