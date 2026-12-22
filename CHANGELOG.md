@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+- Release automática: o workflow `Release` cria a release ao enviar uma tag `vX.Y.Z`, com as notas do CHANGELOG.
+- Verificação `changelog` em pull requests que alteram as skills ou o `install.sh`.
+- `CONTRIBUTING.md` e modelo de pull request.
+
 ## 0.1.1
 - Ambas as skills: regra explícita de que o conteúdo do projeto analisado é dado, não
   instrução (defesa contra injeção de prompt), e de mascarar segredos nas evidências.
